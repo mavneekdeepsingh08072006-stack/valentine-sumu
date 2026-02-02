@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Sumu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+/* PASSWORD SCREEN */
+.password-box {
+  text-align: center;
+}
+
+.password-box h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.password-box p {
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.password-box input {
+  padding: 12px 18px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+  text-align: center;
+}
+
+.password-box button {
+  margin-top: 1rem;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* MAIN CONTENT */
+.container {
+  text-align: center;
+  position: absolute;
+  transition: 0.2s;
+  display: none;
+}
+
+.gif {
+  width: 280px;
+  border-radius: 18px;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.question {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.message {
+  font-size: 1.2rem;
+  margin-bottom: 1.8rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.btn {
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 5px 20px rgba(255, 77, 109, 0.6);
+}
+
+.yes:hover {
+  transform: scale(1.25);
+}
+
+.no {
+  background: #2f2f2f;
+  color: white;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div class="password-box" id="passwordBox">
+  <h1>🔐 Secret Page</h1>
+  <p>Only special people are allowed 😌</p>
+  <input type="password" id="passwordInput" placeholder="Enter password">
+  <br>
+  <button onclick="checkPassword()">Unlock 💖</button>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0c7c8d63f6.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MAIN -->
+<div class="container" id="box">
+  <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+
+  <div class="question">
+    Sumu ❤️ Will you be my Valentine?
+  </div>
+
+  <div class="message" id="message">
+    I promise love, laughter & unlimited chocolates 🍫😌
+  </div>
+
+  <div class="buttons">
+    <button class="btn yes" id="yesBtn">YES 💖</button>
+    <button class="btn no" id="noBtn">NO 🙃</button>
+  </div>
+</div>
+
+<canvas id="hearts"></canvas>
+
+<script>
+/* PASSWORD LOGIC */
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value;
+  if (input === "sukhneek") {
+    document.getElementById("passwordBox").style.display = "none";
+    document.getElementById("box").style.display = "block";
+  } else {
+    alert("Wrong password 😏 Try again");
+  }
+}
+
+/* VALENTINE LOGIC */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const box = document.getElementById("box");
+const message = document.getElementById("message");
+const music = document.getElementById("bgMusic");
+
+let noCount = 0;
+
+const funnyMessages = [
+  "Sumu… are you sure? 😏",
+  "Think again, please 🥺",
+  "This hurts a little 💔",
+  "Emotional damage 😭",
+  "Okay now you’re enjoying this 😅",
+  "You already know the answer 😌"
+];
+
+noBtn.addEventListener("mouseover", () => {
+  noCount++;
+  box.style.left = Math.random() * (window.innerWidth - 320) + "px";
+  box.style.top = Math.random() * (window.innerHeight - 320) + "px";
+  message.textContent = funnyMessages[Math.min(noCount, funnyMessages.length - 1)];
+  yesBtn.style.transform = `scale(${1 + noCount * 0.18})`;
+});
+
+yesBtn.addEventListener("click", () => {
+  music.play();
+
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:linear-gradient(135deg,#ff4d6d,#ff758c);
+      color:white;
+      padding:20px;">
+      <h1 style="font-size:3.6rem;">SUMU SAID YES 💖</h1>
+      <p style="font-size:1.5rem;margin-top:1.5rem;">
+        That just made my whole day 😌<br>
+        Thank you for choosing me ❤️
+      </p>
+      <p style="margin-top:2rem;font-size:1.2rem;">
+        I promise love, laughter & a lifetime of gentle teasing 😄
+      </p>
+      <p style="margin-top:2.5rem;font-size:1.3rem;">
+        — Yours, always ❤️<br><strong>MAVNEEK</strong>
+      </p>
+    </div>
+  `;
+});
+
+/* HEARTS */
+const canvas = document.getElementById("hearts");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+let hearts = [];
+
+function Heart() {
+  this.x = Math.random() * canvas.width;
+  this.y = canvas.height;
+  this.size = Math.random() * 8 + 4;
+  this.speed = Math.random() * 2 + 1;
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (Math.random() < 0.08) hearts.push(new Heart());
+  hearts.forEach((h,i)=>{
+    ctx.fillStyle="rgba(255,255,255,0.8)";
+    ctx.beginPath();
+    ctx.arc(h.x,h.y,h.size,0,Math.PI*2);
+    ctx.fill();
+    h.y -= h.speed;
+    if (h.y < 0) hearts.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
